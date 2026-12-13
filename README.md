@@ -3,12 +3,16 @@
 AXMOS 미국 지사 FDE(Forward Deployed Engineer) 지원용 포트폴리오입니다.
 Claude 디자인 캔버스에서 만든 원본과, 페이지에 쓰인 이미지·폰트를 보관합니다.
 
-- 디자인: https://claude.ai/artifact/PLN89z1u6VCaRk3CrKzD5L
+- 사이트: https://maylee23.github.io/fde-portfolio/
+- 디자인 원본: https://claude.ai/artifact/PLN89z1u6VCaRk3CrKzD5L
 
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
+| `index.html` | 배포용 정적 페이지 (GitHub Pages) |
+| `vendor/preact-htm.module.js` | 페이지 렌더링용 Preact + htm (htm 3.1.1, MIT) |
+| `tools/build_site.py` | 디자인 원본으로 `index.html`을 다시 만드는 스크립트 |
 | `project/Main.dc.html` | 포트폴리오 페이지 원본 (Claude 디자인 캔버스 DC 컴포넌트) |
 | `project/canvas.json` | 캔버스 설정 (아트보드 크기, 첫 화면 보기 방식) |
 | `assets/images/` | 페이지에 쓰인 사진과 이미지 |
@@ -16,6 +20,14 @@ Claude 디자인 캔버스에서 만든 원본과, 페이지에 쓰인 이미지
 
 `Main.dc.html`은 Claude 디자인 캔버스 전용 형식이라 일반 웹 서버에서 그대로 열리지 않습니다.
 이미지와 폰트는 원본 안에서 `/_blob/<ID>` 주소로 불러오며, 아래 표가 파일과 ID의 대응입니다.
+
+## 사이트 다시 만들기
+
+디자인을 고친 뒤 `project/Main.dc.html`을 최신본으로 바꾸고 아래를 실행하면 `index.html`이 새로 만들어집니다.
+
+```bash
+python3 tools/build_site.py project/Main.dc.html index.html
+```
 
 ## 섹션
 
