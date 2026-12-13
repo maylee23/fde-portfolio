@@ -11,6 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700;800&amp;family=Gaegu:wght@400;700&amp;display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth}
+.totop{transition:background-color .2s,transform .2s}
+.totop:hover{background-color:rgba(255,255,255,.14);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop{transition:none}}
 .cue{transition:opacity .4s ease,transform .4s ease,color .2s}
 .cue:hover{color:#4682A9!important}
 .cue-dot{animation:cueDot 1.8s cubic-bezier(.45,0,.55,1) infinite}
@@ -106,7 +110,7 @@ class DCLogic extends PreactComponent {
 <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 
 
-<header style="display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; padding: 40px 0 16px">
+<header id="top" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; padding: 40px 0 16px">
   <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px">
     <div class="fu" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 0 18px; height: 37px; overflow: hidden; background-color: #ffffff; border-style: dotted; border-width: 1px; border-color: #DCEBF3; width: 90px">
       <span class="glow" style="width: 11px; height: 11px; border-radius: 50%; background: #22c55e; flex: none; margin-right: 2px"></span>
@@ -497,7 +501,7 @@ class DCLogic extends PreactComponent {
     
   </div>
   </div>
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid #33404A; padding-top: 20px; font-size: 14px; color: #ffffff; border-color: rgba(255, 255, 255, 0.88)"><span>© 2026 Yelim Lee</span><span>Forward Deployed Engineer Portfolio</span></div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; border-top: 1px solid #33404A; padding-top: 20px; font-size: 14px; color: #ffffff; border-color: rgba(255, 255, 255, 0.88)"><span>© 2026 Yelim Lee</span><a href="#top" class="totop" aria-label="맨 위로 돌아가기" style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); color: #ffffff; font: 600 13px 'Inter Tight', sans-serif; letter-spacing: .06em; text-decoration: none"><span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; color: #4682A9"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5"></path></svg></span>Back to top</a><span>Forward Deployed Engineer Portfolio</span></div>
 </footer>
 
 </div>
