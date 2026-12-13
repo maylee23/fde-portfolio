@@ -66,10 +66,11 @@ for t in TOK.finditer(body):
     out.append(esc(body[pos:t.start()])); pos = t.end()
     if t.group(1) is not None:
         var = t.group(2)
-        out.append('${(' + expr(t.group(1), scope) + ' || []).map((' + var + ') => html`')
-        scope.append(var); stack.append('for')
+        # $index is the loop position, as in the design canvas runtime
+        out.append('${(' + expr(t.group(1), scope) + ' || []).map((' + var + ', $index) => html`')
+        scope.append(var); scope.append('$index'); stack.append('for')
     elif t.group(0) == '</sc-for>':
-        assert stack.pop() == 'for'; scope.pop(); out.append('`)}')
+        assert stack.pop() == 'for'; scope.pop(); scope.pop(); out.append('`)}')
     elif t.group(3) is not None:
         out.append('${' + expr(t.group(3), scope) + ' ? html`'); stack.append('if')
     elif t.group(0) == '</sc-if>':
